@@ -1,0 +1,23 @@
+[Unit]
+Description=Warden web + ingest (gunicorn)
+After=network.target
+
+[Service]
+User=admin
+Group=www-data
+WorkingDirectory=/var/www/html/warden/backend
+# DJANGO_SECRET_KEY, DATABASE_URL, GOOGLE_CLIENT_ID, ALLOWED_EMAIL_DOMAINS, WARDEN_PUBLIC_URL, ...
+EnvironmentFile=/var/www/html/warden/backend/.env
+ExecStart=/var/www/html/warden/backend/venv/bin/gunicorn warden.wsgi:application \
+          --bind 127.0.0.1:8791 \
+          --workers 3 \
+          --threads 4 \
+          --timeout 30 \
+          --access-logfile - \
+          --error-logfile -
+
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

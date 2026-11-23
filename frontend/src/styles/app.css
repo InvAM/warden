@@ -1,0 +1,199 @@
+/* =====================================================================
+   Entry stylesheet.
+   Layer order: Tailwind theme → base → controls → legacy (index.css + feature
+   CSS, all wrapped in `@layer legacy`) → components → utilities.
+   `controls` holds the few defaults of the shadcn form controls that page CSS
+   is allowed to override (width), so it sits below legacy. Utilities always win
+   over legacy rules, so shadcn/ui components render correctly inside pages
+   that still use the older class-based CSS. No Tailwind preflight: index.css
+   keeps its own reset; `base` below only adds what shadcn components expect.
+   ===================================================================== */
+
+@layer theme, base, controls, legacy, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+@import "./index.css";
+/* "Faro nocturno" experience layer: motion, feedback and navigation primitives (also @layer legacy). */
+@import "./faro.css";
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* shadcn/ui tokens mapped onto Warden's semantic tokens (index.css), so both
+   systems share one palette and one light/dark switch. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--elevated);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-2);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-ring: var(--focus);
+  --color-brand: var(--accent);
+  --color-brand-text: var(--accent-text);
+  --color-brand-soft: var(--accent-soft);
+  --color-subtle: var(--text-2);
+  --color-faint: var(--faint);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-danger-soft: var(--danger-soft);
+  /* Solid danger fills (white label) stay AA in both themes; --danger is for text. */
+  --color-danger-solid: var(--danger-solid);
+  --color-warn: var(--lv-warning);
+  --color-warn-soft: var(--warn-soft);
+  --color-info: var(--lv-info);
+
+  --color-sidebar: var(--sb-bg);
+  --color-sidebar-foreground: var(--sb-text);
+  --color-sidebar-muted: var(--sb-muted);
+  --color-sidebar-accent: var(--sb-hover);
+  --color-sidebar-active: var(--sb-active);
+  --color-sidebar-border: var(--sb-border);
+
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --shadow-pop: var(--shadow-pop);
+}
+
+@layer base {
+  html {
+    /* Anchored jumps (#section) land below the sticky top bar. */
+    scroll-padding-top: 72px;
+  }
+  *,
+  *::before,
+  *::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--border);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    background-color: transparent;
+    border-radius: 0;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+
+@layer controls {
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="native-select"] {
+    width: 100%;
+  }
+  /* Native checkboxes and radios that stay native (list selection, filters) follow the brand color. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+}
+
+/* Everything clickable shows the hand cursor, everything disabled shows "not allowed". This sits in the
+   components layer so it wins over the legacy CSS; a `cursor-*` utility on an element still wins over it. */
+@layer components {
+  :where(
+      button,
+      a[href],
+      summary,
+      select,
+      label[for],
+      input[type="checkbox"],
+      input[type="radio"],
+      input[type="file"],
+      input[type="range"],
+      [role="button"],
+      [role="tab"],
+      [role="option"],
+      [role="menuitem"],
+      [role="menuitemcheckbox"],
+      [role="menuitemradio"],
+      [role="switch"],
+      [role="checkbox"],
+      [role="radio"],
+      [role="combobox"],
+      [role="link"],
+      [data-slot="select-trigger"],
+      [data-slot="native-select"]
+    ) {
+    cursor: pointer;
+  }
+  :where(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: not-allowed;
+  }
+}
+
+/* Touch screens: every control is at least 44 px tall/wide (WCAG 2.5.5 target size). */
+@media (pointer: coarse) {
+  @layer components {
+    [data-slot="button"],
+    [data-slot="input"],
+    [data-slot="native-select"],
+    [data-slot="select-trigger"],
+    [data-slot="tabs-trigger"],
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"] {
+      min-height: 44px;
+    }
+    [data-slot="button"] {
+      min-width: 44px;
+    }
+  }
+}
+
+/* Respect "reduce motion": no slide/zoom/pulse animations, instant transitions. */
+@media (prefers-reduced-motion: reduce) {
+  @layer components {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

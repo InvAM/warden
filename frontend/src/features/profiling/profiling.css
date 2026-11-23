@@ -1,0 +1,360 @@
+@layer legacy {
+/* Profiling: flame graphs and function tables. In-app frames use the brand green, libraries and the runtime
+   neutral greys; four shades per family (by package) keep neighbouring frames apart. */
+
+.pf-page {
+  --pf-app: var(--accent);
+  --pf-lib: var(--slate-400);
+  --pf-match: var(--lv-warning);
+}
+
+.pf-toolbar {
+  margin-bottom: 12px;
+}
+.pf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pf-filters [data-slot="native-select"] {
+  max-width: 280px;
+}
+
+.pf-panel {
+  padding: 18px 20px;
+}
+.pf-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-bottom: 14px;
+}
+.pf-h2 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.pf-panel > .pf-h2 {
+  margin-bottom: 12px;
+}
+.pf-h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+.pf-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.pf-title {
+  font-size: 0.85em;
+  word-break: break-all;
+}
+.pf-note {
+  background: var(--warn-soft);
+  border-radius: var(--r-s);
+  padding: 6px 10px;
+}
+
+/* ------------------------------------------------------------------ tables */
+
+.pf-table td {
+  vertical-align: middle;
+}
+.pf-num {
+  text-align: right !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pf-worse {
+  color: var(--lv-error);
+  font-weight: 600;
+}
+.pf-better {
+  color: var(--accent-text);
+}
+.pf-fn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.pf-fn-name {
+  font-size: 12.5px;
+  word-break: break-all;
+}
+.pf-fn-pkg {
+  word-break: break-all;
+}
+.pf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+  align-self: center;
+}
+.pf-dot.pf-app {
+  background: var(--pf-app);
+}
+.pf-dot.pf-lib {
+  background: var(--pf-lib);
+}
+.pf-txn-name {
+  font-size: 12.5px;
+  word-break: break-all;
+}
+.pf-txns {
+  max-width: 280px;
+}
+.pf-top-fns {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.pf-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 1px 4px 1px 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: 12px/1.6 var(--font-mono);
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.pf-chip.is-active {
+  cursor: default;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: transparent;
+}
+.pf-chip button {
+  display: inline-flex;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.pf-tag {
+  margin-left: 6px;
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.pf-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent-text);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.pf-lookup {
+  display: inline-flex;
+  gap: 6px;
+}
+.pf-panel-head .pf-lookup [data-slot="input"] {
+  width: 300px;
+  max-width: 60vw;
+}
+
+/* ------------------------------------------------------------------ detail */
+
+.pf-detail {
+  display: grid;
+  gap: 16px;
+}
+.pf-detail .panel + .panel {
+  margin-top: 0;
+}
+.pf-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .pf-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pf-related {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  word-break: break-all;
+}
+
+/* ------------------------------------------------------------- flame graph */
+
+.pf-flame-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.pf-flame .pf-flame-search {
+  width: 260px;
+}
+.pf-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.pf-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-left: 8px;
+}
+.pf-swatch.pf-app {
+  background: color-mix(in srgb, var(--pf-app) 55%, var(--surface));
+}
+.pf-swatch.pf-lib {
+  background: color-mix(in srgb, var(--pf-lib) 55%, var(--surface));
+}
+.pf-flame-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 6px;
+  min-height: 30px;
+}
+.pf-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+}
+.pf-flame-canvas {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  min-height: 40px;
+}
+.pf-node {
+  position: absolute;
+  height: 19px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 2px;
+  font: 11.5px/19px var(--font-mono);
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  --pf-mix: 45%;
+  background: color-mix(in srgb, var(--pf-base) var(--pf-mix), var(--surface));
+}
+.pf-node.pf-app {
+  --pf-base: var(--pf-app);
+}
+.pf-node.pf-lib {
+  --pf-base: var(--pf-lib);
+}
+.pf-node.pf-shade-0 {
+  --pf-mix: 34%;
+}
+.pf-node.pf-shade-1 {
+  --pf-mix: 44%;
+}
+.pf-node.pf-shade-2 {
+  --pf-mix: 54%;
+}
+.pf-node.pf-shade-3 {
+  --pf-mix: 64%;
+}
+.pf-node:hover {
+  outline: 1px solid var(--text);
+  outline-offset: -1px;
+  z-index: 1;
+}
+.pf-flame-canvas.is-searching .pf-node {
+  opacity: 0.35;
+}
+.pf-flame-canvas.is-searching .pf-node.is-match {
+  opacity: 1;
+  --pf-base: var(--pf-match);
+  --pf-mix: 60%;
+}
+.pf-node-label {
+  pointer-events: none;
+}
+.pf-tooltip {
+  position: absolute;
+  z-index: 5;
+  width: 300px;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  background: var(--elevated);
+  box-shadow: var(--shadow-pop);
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+}
+.pf-tooltip-fn {
+  font-size: 12.5px;
+  font-weight: 600;
+  word-break: break-all;
+}
+.pf-tooltip-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 6px 0 4px;
+}
+.pf-tooltip-stats dt {
+  color: var(--muted);
+}
+.pf-tooltip-stats dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.pf-empty-graph {
+  padding: 24px 0;
+}
+
+@media (max-width: 640px) {
+  .pf-flame .pf-flame-search,
+  .pf-panel-head .pf-lookup [data-slot="input"] {
+    width: 100%;
+  }
+  .pf-legend {
+    margin-left: 0;
+  }
+}
+}

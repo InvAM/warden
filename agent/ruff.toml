@@ -1,0 +1,4 @@
+# Lint the agent with the backend rules, for the Python it supports (system python3 >= 3.11).
+# From backend/: .venv/Scripts/ruff check ../agent && .venv/Scripts/ruff format ../agent
+extend = "../backend/pyproject.toml"
+target-version = "py311"

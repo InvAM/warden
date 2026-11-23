@@ -1,0 +1,3 @@
+# Scratch installs used by check_sentry_cli.sh and tests/fixtures/*/generate.mjs
+.sentry-cli/
+.tools/

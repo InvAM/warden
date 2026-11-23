@@ -1,0 +1,119 @@
+@layer legacy {
+/* Platform access model: Pattern notes and tags, external members, sign-in links. Uses the shared brand tokens. */
+
+.platform-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-s);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.platform-note > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+.platform-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.platform-note.is-readonly > svg {
+  color: var(--muted);
+}
+
+.platform-tag {
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.member-access-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+  min-width: 0;
+  white-space: normal !important;
+}
+/* Long company names wrap inside the name column instead of running under the role. */
+.member-access-tags > * {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+.external-access-fields {
+  display: grid;
+  gap: 12px;
+}
+.form-grid-2 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.platform-retention {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.platform-people .member {
+  opacity: 0.92;
+}
+
+/* N3: "Sin organización" — a ready-to-send message and feedback after re-checking. */
+.noorg-message {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+}
+.noorg-message-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.noorg-status {
+  min-height: 1.4em;
+  margin: -6px 0 0;
+}
+.noorg-status:empty {
+  display: none;
+}
+
+/* Domains: chips preview of what will be saved, invalid ones flagged. */
+.domain-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.domain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.domain-chip.is-bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+}

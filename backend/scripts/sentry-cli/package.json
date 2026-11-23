@@ -1,0 +1,9 @@
+{
+  "name": "warden-sentry-cli-check",
+  "private": true,
+  "description": "Dev-only: the real sentry-cli binaries (pinned) driven by ../check_sentry_cli.sh. Not used at runtime.",
+  "devDependencies": {
+    "sentry-cli-2": "npm:@sentry/cli@2.58.6",
+    "sentry-cli-3": "npm:@sentry/cli@3.8.0"
+  }
+}

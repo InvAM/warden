@@ -1,0 +1,17 @@
+[project]
+name = "warden-backend"
+version = "0.1.0"
+description = "Warden: self-hosted, Sentry-SDK-compatible error monitoring (backend)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ"]
+ignore = ["DJ001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["warden", "accounts", "orgs", "issues", "ingest", "alerts", "feedback", "integrations", "filters", "access", "monitors", "privacy", "apitokens", "releases", "symbols", "sentryapi", "replays", "profiling", "performance", "logs"]

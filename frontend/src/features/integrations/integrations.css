@@ -1,0 +1,642 @@
+@layer legacy {
+/* Integrations: org settings cards, project repositories / code mappings, issue panel + dialog, frame links. */
+
+/* ---- frame links (stack trace) */
+.frame-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-s);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.frame-source-link:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+@media (max-width: 640px) {
+  .frame-source-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* ---- org integrations page */
+.integrations-grid {
+  max-width: 920px;
+}
+.int-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.int-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.int-logo-jira {
+  color: #2684ff;
+}
+.int-logo-slack {
+  color: #8a3f8c;
+}
+.int-form {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+.int-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.form-actions.int-actions {
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+.int-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 20px;
+  margin: 0;
+}
+.int-facts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.int-facts dd {
+  margin: 2px 0 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.int-sub {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+.int-sub > [data-slot="button"] {
+  justify-self: start;
+}
+.int-sub h3 {
+  font-size: 15px;
+}
+.int-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.int-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.int-copy code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 6px 10px;
+  border-radius: var(--r-s);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.int-secret {
+  display: grid;
+  gap: 8px;
+}
+.repo-list {
+  display: grid;
+  gap: 8px;
+}
+.repo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.repo-main {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.repo-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.repo-name:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+.repo-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.repo-projects .fb-chip,
+.repo-projects a {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  text-decoration: none;
+}
+.repo-picker {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r);
+}
+.repo-picker .search-box {
+  padding-right: 4px;
+}
+.repo-options {
+  display: grid;
+  max-height: 320px;
+  overflow: auto;
+}
+.repo-options li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.repo-options li:last-child {
+  border-bottom: 0;
+}
+.repo-options .tag-pill {
+  margin-left: 8px;
+}
+.slack-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.slack-projects a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.slack-projects a:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* ---- project repositories / code mappings */
+.int-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+.int-inline-form [data-slot="native-select"],
+.int-inline-form [data-slot="input"] {
+  flex: 1 1 260px;
+  width: auto;
+}
+.int-inline-form [data-slot="input"].cm-line {
+  flex: 0 0 96px;
+  max-width: 96px;
+}
+.cm-table td {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.cm-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+.cm-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+.cm-table .cm-form {
+  margin: 0;
+}
+.cm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.cm-result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* ---- issue panel */
+.ext-list {
+  display: grid;
+  gap: 8px;
+}
+.ext-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 10px 10px 12px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+.ext-provider {
+  padding-top: 2px;
+  color: var(--text-2);
+}
+.ext-main {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.ext-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ext-key:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+.ext-item.is-closed .ext-key {
+  text-decoration: line-through;
+  color: var(--text-2);
+}
+.ext-title {
+  font-size: 13px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.ext-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ext-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.ext-status.is-open {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.ext-status.is-closed {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* ---- create / link dialog */
+.ext-dialog {
+  width: min(680px, calc(100vw - 32px));
+}
+.ext-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ext-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.ext-body {
+  font-size: 12.5px;
+  min-height: 200px;
+}
+.ext-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ext-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.ext-label.is-on {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: var(--accent-soft);
+}
+.ext-label [data-slot="checkbox"] {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------------------------------------------------------------- A7: status cards + connect stepper */
+
+.int-card-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 14px;
+}
+.settings-card > header.int-card-head h2 {
+  font-size: 17px;
+}
+.int-card-titles p {
+  margin-top: 3px;
+  max-width: 64ch;
+}
+.int-logo {
+  position: relative;
+}
+.int-logo-check {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.int-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.int-state.is-on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.int-state.is-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.int-card.is-off {
+  border-style: dashed;
+  box-shadow: none;
+}
+.int-card.is-error {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+}
+.int-off {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.int-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.int-benefits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.int-benefits svg {
+  color: var(--accent-text);
+}
+.int-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The stepper: numbered nodes on a rail that lights up as steps complete. */
+.int-stepper {
+  display: grid;
+  gap: 14px;
+  max-width: 680px;
+  animation: int-open var(--dur-page) var(--ease-out) backwards;
+}
+@keyframes int-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.int-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.int-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 18px;
+}
+.int-step:last-child {
+  padding-bottom: 0;
+}
+/* The connector to the next node: gray, filled with the beam once this step is done. */
+.int-step:not(:last-child)::before,
+.int-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+.int-step:not(:last-child)::after {
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-page) var(--ease-out);
+}
+.int-step.is-done:not(:last-child)::after {
+  transform: scaleY(1);
+}
+.int-step-n {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background var(--dur-comp) var(--ease-out),
+    border-color var(--dur-comp) var(--ease-out),
+    color var(--dur-comp) var(--ease-out);
+}
+.int-step.is-done .int-step-n {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  animation: int-pop var(--dur-page) var(--ease-spring) backwards;
+}
+@keyframes int-pop {
+  from {
+    transform: scale(0.7);
+  }
+}
+.int-step-body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 3px;
+}
+.int-step-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.int-step.is-done .int-step-title {
+  color: var(--text-2);
+}
+.int-stepper-actions {
+  justify-content: flex-start;
+  margin-top: 0;
+  padding-left: 42px;
+}
+.int-token-link {
+  text-decoration: none;
+}
+
+/* Success moment: the check pops in and the logo's ring pulses (about 2 s, never blocks). */
+.int-card.is-celebrating .int-logo-check {
+  animation: int-check-pop 520ms var(--ease-spring) backwards;
+}
+.int-card.is-celebrating .int-logo::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--beam-light) 70%, transparent);
+  animation: int-ring 1100ms var(--ease-out) 2;
+  pointer-events: none;
+}
+.int-card.is-celebrating .int-state {
+  animation: int-pop var(--dur-page) var(--ease-spring) backwards;
+}
+.int-card.is-celebrating {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  transition: border-color var(--dur-moment) var(--ease-out);
+}
+@keyframes int-check-pop {
+  0% {
+    transform: scale(0) rotate(-30deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes int-ring {
+  to {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--beam-light) 0%, transparent);
+  }
+}
+@media (max-width: 640px) {
+  .int-card-head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .int-card-head .int-state {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .int-stepper-actions {
+    padding-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .int-stepper,
+  .int-step.is-done .int-step-n,
+  .int-card.is-celebrating .int-logo-check,
+  .int-card.is-celebrating .int-state {
+    animation: none;
+  }
+  .int-card.is-celebrating .int-logo::after {
+    animation: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--beam-light) 45%, transparent);
+  }
+  .int-step:not(:last-child)::after {
+    transition: none;
+  }
+}
+}

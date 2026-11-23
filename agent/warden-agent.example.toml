@@ -1,0 +1,101 @@
+# warden-agent: configuración de ejemplo (/etc/warden-agent/config.toml)
+#
+# Contiene claves de proyecto: chown warden-agent:warden-agent y chmod 600.
+# Valida con: python3 /opt/warden-agent/warden_agent.py --config /etc/warden-agent/config.toml --check
+# La página "Enviar logs y uso" de cada proyecto en Warden genera este archivo ya con su id y clave.
+
+# URL de Warden (sin /loki/...).
+url = "https://warden.patternqa.com"
+
+# Posiciones leídas y spool en disco. El servicio systemd lo crea (StateDirectory).
+state_dir = "/var/lib/warden-agent"
+
+# Cada cuánto se revisan los archivos (segundos) y cada cuánto se escriben estadísticas en el journal.
+poll_interval = 0.5
+stats_interval = 300
+log_level = "info"
+
+# Etiquetas para todas las líneas (baja cardinalidad: servidor, entorno).
+[labels]
+host = "qa-ec2"
+env = "qa"
+
+[delivery]
+batch_max_lines = 1000      # un lote se envía al llegar a 1000 líneas,
+batch_max_bytes = 1048576   # a 1 MB,
+batch_max_wait = 2.0        # o a los 2 segundos.
+timeout = 15                # segundos por petición
+backoff_base = 0.5          # reintentos (429, 5xx, red): 0.5 s, 1 s, 2 s... hasta backoff_max, con jitter
+backoff_max = 60
+queue_max_mb = 16           # lotes en memoria; lo que exceda va al spool
+spool = true                # guarda en disco lo que no se pudo enviar (caída de Warden)
+spool_max_mb = 100          # al llenarse se descarta lo más antiguo
+shutdown_timeout = 10       # al detener el servicio, segundos para vaciar la cola
+
+[files]
+rotate_wait = 2.0           # tras una rotación, segundos que se sigue leyendo el archivo viejo
+glob_interval = 2.0         # cada cuánto se buscan archivos nuevos que coincidan con los patrones
+
+# Métricas de rendimiento (agente >= 1.1): CPU, memoria, discos y red del servidor, y lo que usa cada proyecto.
+# Se ven en Warden → Servidores y en la pestaña Servidor de cada proyecto.
+[metrics]
+enabled = true
+interval = 15               # segundos entre mediciones
+host = true                 # métricas del servidor completo (viajan con el primer proyecto, o host_project)
+# host_project = "warden"
+# host_name = "qa-ec2"      # por defecto, la etiqueta host de [labels]
+# spool_max_mb = 10         # disco para métricas no enviadas (más chico que el de logs)
+
+# Bases PostgreSQL (opcional): ver agent/README.md (rol pg_monitor + .pgpass).
+# [metrics.postgres]
+# enabled = true
+# command = ["psql", "-h", "127.0.0.1", "-p", "5432", "-U", "warden-agent", "-d", "postgres"]
+
+# Un bloque [[projects]] por proyecto de Warden. dsn = el DSN del proyecto
+# (o project_id + public_key).
+[[projects]]
+name = "warden"
+dsn = "https://0123456789abcdef0123456789abcdef@warden.patternqa.com/1"
+labels = { app = "warden" }
+
+  # Recursos del proyecto en este servidor (todo opcional; sin esta tabla se usan las unidades de journald).
+  [projects.metrics]
+  units = ["warden-web.service", "warden-worker.service"]   # CPU, memoria, estado y reinicios de cada servicio
+  nginx_vhost = "warden.patternqa.com"                       # peticiones/min, 5xx y tiempos, del access log de abajo
+  paths = ["/var/www/html/warden"]                           # tamaño de la carpeta (cada 10 min)
+  # databases = ["warden"]                                   # requiere [metrics.postgres]
+
+  # Access log del vhost de nginx: método, ruta, status y bytes como metadatos; 5xx = error, 4xx = warn.
+  [[projects.sources]]
+  name = "nginx-access"
+  type = "file"
+  paths = ["/var/log/nginx/warden.access.log"]
+  parser = "nginx_combined"
+  labels = { source = "nginx", log = "access" }
+
+  [[projects.sources]]
+  name = "nginx-error"
+  type = "file"
+  paths = ["/var/log/nginx/warden.error.log"]
+  parser = "nginx_error"
+  labels = { source = "nginx", log = "error" }
+
+  # Servicios systemd: cada línea lleva la etiqueta unit (warden-web.service, ...).
+  [[projects.sources]]
+  name = "systemd"
+  type = "journald"
+  units = ["warden-web.service", "warden-worker.service"]
+  labels = { source = "journald" }
+
+  # Carpeta de logs de la app (Python): las trazas de excepciones se unen en un solo registro.
+  # [[projects.sources]]
+  # name = "app"
+  # type = "file"
+  # paths = ["/var/www/html/warden/logs/*.log"]
+  # multiline = true            # o { start = "^\\d{4}-\\d{2}-\\d{2}" } si cada registro empieza con fecha
+  # parser = "json"             # nginx_combined | nginx_error | json | logfmt | none
+  # from_beginning = false      # true: la primera vez lee todo el archivo (si no, solo lo nuevo)
+  # max_line_bytes = 16384
+  # exclude = ["*.gz"]
+  # redact = ["(?i)password=\\S+", { pattern = "token=[A-Za-z0-9]+", replace = "token=***" }]
+  # labels = { source = "app" }

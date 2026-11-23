@@ -1,0 +1,179 @@
+{
+  "debugId": "6068ae33-5113-55f0-875c-f2f78c3eba9f",
+  "stacks": {
+    "esbuild_run": {
+      "type": "TypeError",
+      "value": "Usuario no definido",
+      "frames": [
+        {
+          "function": "Object.b",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 1,
+          "colno": 726
+        },
+        {
+          "function": "i",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 1,
+          "colno": 687
+        },
+        {
+          "function": "a",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 1,
+          "colno": 595
+        }
+      ]
+    },
+    "esbuild_vendor": {
+      "type": "Error",
+      "value": "name is required",
+      "frames": [
+        {
+          "function": "Object.s",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 1,
+          "colno": 754
+        },
+        {
+          "function": "i",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 1,
+          "colno": 687
+        },
+        {
+          "function": "a",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 1,
+          "colno": 649
+        },
+        {
+          "function": "f",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 1,
+          "colno": 518
+        }
+      ]
+    },
+    "inline_run": {
+      "type": "TypeError",
+      "value": "Usuario no definido",
+      "frames": [
+        {
+          "function": "Object.b",
+          "abs_path": "http://localhost:5173/assets/app.inline.min.js",
+          "lineno": 1,
+          "colno": 726
+        },
+        {
+          "function": "i",
+          "abs_path": "http://localhost:5173/assets/app.inline.min.js",
+          "lineno": 1,
+          "colno": 687
+        },
+        {
+          "function": "a",
+          "abs_path": "http://localhost:5173/assets/app.inline.min.js",
+          "lineno": 1,
+          "colno": 595
+        }
+      ]
+    },
+    "debugid_run": {
+      "type": "TypeError",
+      "value": "Usuario no definido",
+      "frames": [
+        {
+          "function": "Object.b",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 3,
+          "colno": 726
+        },
+        {
+          "function": "i",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 3,
+          "colno": 687
+        },
+        {
+          "function": "a",
+          "abs_path": "http://localhost:5173/assets/app.min.js",
+          "lineno": 3,
+          "colno": 595
+        }
+      ]
+    },
+    "terser_checkout": {
+      "type": "RangeError",
+      "value": "Precio inválido: -1",
+      "frames": [
+        {
+          "function": "Object.checkout",
+          "abs_path": "http://localhost:5173/assets/standalone.min.js",
+          "lineno": 1,
+          "colno": 196
+        },
+        {
+          "function": "i",
+          "abs_path": "http://localhost:5173/assets/standalone.min.js",
+          "lineno": 1,
+          "colno": 43
+        },
+        {
+          "function": "n",
+          "abs_path": "http://localhost:5173/assets/standalone.min.js",
+          "lineno": 1,
+          "colno": 90
+        }
+      ]
+    },
+    "index_run": {
+      "type": "TypeError",
+      "value": "Usuario no definido",
+      "frames": [
+        {
+          "function": "Object.b",
+          "abs_path": "http://localhost:5173/assets/combined.min.js",
+          "lineno": 1,
+          "colno": 726
+        },
+        {
+          "function": "i",
+          "abs_path": "http://localhost:5173/assets/combined.min.js",
+          "lineno": 1,
+          "colno": 687
+        },
+        {
+          "function": "a",
+          "abs_path": "http://localhost:5173/assets/combined.min.js",
+          "lineno": 1,
+          "colno": 595
+        }
+      ]
+    },
+    "index_checkout": {
+      "type": "RangeError",
+      "value": "Precio inválido: -1",
+      "frames": [
+        {
+          "function": "Object.checkout",
+          "abs_path": "http://localhost:5173/assets/combined.min.js",
+          "lineno": 2,
+          "colno": 196
+        },
+        {
+          "function": "i",
+          "abs_path": "http://localhost:5173/assets/combined.min.js",
+          "lineno": 2,
+          "colno": 43
+        },
+        {
+          "function": "n",
+          "abs_path": "http://localhost:5173/assets/combined.min.js",
+          "lineno": 2,
+          "colno": 90
+        }
+      ]
+    }
+  }
+}

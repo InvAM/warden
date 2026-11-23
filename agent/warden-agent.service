@@ -1,0 +1,56 @@
+# /etc/systemd/system/warden-agent.service
+# warden-agent: envía a Warden logs (archivos y journald) y métricas del servidor. Ver agent/README.md.
+[Unit]
+Description=Warden agent (logs y métricas del servidor hacia Warden)
+Documentation=https://github.com/Pattern-pe/warden/blob/main/agent/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=warden-agent
+Group=warden-agent
+# adm: /var/log/nginx y otros logs del sistema; systemd-journal: el journal de todas las unidades;
+# www-data: logs de las apps en /var/www/html/<proyecto>/logs (si su grupo es www-data).
+SupplementaryGroups=adm systemd-journal www-data
+ExecStart=/usr/bin/python3 /opt/warden-agent/warden_agent.py --config /etc/warden-agent/config.toml
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+# Crea /var/lib/warden-agent (posiciones y spool) con dueño warden-agent.
+StateDirectory=warden-agent
+StateDirectoryMode=0700
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+# Endurecimiento: solo lectura en todo el sistema salvo su directorio de estado.
+# Leer /var/log, /var/www/html/*/logs y el journal sigue permitido (ProtectSystem=strict es solo-lectura, no oculta),
+# igual que /proc, /sys/fs/cgroup (métricas) y `systemctl show` por D-Bus.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/warden-agent
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+UMask=0077
+# Límites de recursos: el agente usa poco; esto evita que un problema afecte al servidor.
+MemoryMax=256M
+CPUQuota=50%
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

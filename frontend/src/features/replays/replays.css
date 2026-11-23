@@ -1,0 +1,482 @@
+@layer legacy {
+/* Session replays (features/replays). Uses the shared brand tokens only. */
+
+.rp-off,
+.rp-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.rp-off svg,
+.rp-warn svg {
+  flex: none;
+  margin-top: 2px;
+}
+.rp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* --- list ---------------------------------------------------------------------------------- */
+
+.rp-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.rp-table th:first-child,
+.rp-table td:first-child {
+  padding-left: 18px;
+}
+.rp-table th:last-child,
+.rp-table td:last-child {
+  padding-right: 18px;
+}
+.rp-table-wrap.is-refreshing {
+  opacity: 0.6;
+}
+.rp-table td {
+  vertical-align: middle;
+}
+/* The cell stays a table cell (as a grid it dropped out of the row and its bottom border sat a pixel off
+   the other columns); its two lines stack as blocks. */
+.rp-cell-main > * {
+  display: block;
+}
+.rp-cell-main > * + * {
+  margin-top: 2px;
+}
+.rp-cell-main {
+  min-width: 260px;
+  max-width: 520px;
+}
+.rp-url {
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-url:hover {
+  color: var(--accent-text);
+}
+.rp-release {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-errors {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lv-error);
+  background: color-mix(in srgb, var(--lv-error) 12%, transparent);
+}
+
+/* --- detail -------------------------------------------------------------------------------- */
+
+.rp-detail .page-title {
+  overflow-wrap: anywhere;
+}
+.rp-id {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rp-detail .event-facts {
+  margin-bottom: 16px;
+}
+.rp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .rp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.rp-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+.rp-player {
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  overflow: hidden;
+}
+.rp-player-empty {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 24px;
+  color: var(--muted);
+  text-align: center;
+}
+.rp-stage {
+  position: relative;
+  overflow: hidden;
+  background: repeating-conic-gradient(var(--surface-2) 0 25%, var(--surface) 0 50%) 0 0 / 16px 16px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 240px;
+}
+.rp-root {
+  transform-origin: top center;
+  flex: none;
+}
+.rp-root .replayer-wrapper {
+  position: relative;
+  background: #ffffff;
+  box-shadow: var(--shadow-1);
+}
+.rp-root iframe {
+  border: 0;
+  display: block;
+}
+.rp-stage-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.rp-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.rp-play {
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+}
+.rp-time {
+  font-size: 12.5px;
+  color: var(--text-2);
+  min-width: 92px;
+}
+.rp-scrub {
+  position: relative;
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  height: 24px;
+}
+.rp-scrub input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.rp-marker {
+  position: absolute;
+  top: -1px;
+  width: 4px;
+  height: 8px;
+  padding: 0;
+  margin-left: -2px;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  background: var(--lv-info);
+}
+.rp-marker-error {
+  background: var(--lv-error);
+  height: 10px;
+}
+.rp-marker:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.rp-speed [data-slot="native-select"] {
+  width: auto;
+}
+.rp-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+
+.rp-h2 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.rp-h3 {
+  font-size: 13.5px;
+  margin: 18px 0 8px;
+}
+.rp-errors-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.rp-errors-list li {
+  min-width: 0;
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  font-size: 13px;
+}
+.rp-errors-list li > svg {
+  color: var(--lv-error);
+  flex: none;
+}
+.rp-error-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-urls summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.rp-urls ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  word-break: break-all;
+}
+
+/* --- timeline ------------------------------------------------------------------------------ */
+
+.rp-side {
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 140px);
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+}
+.rp-tabs {
+  flex: none;
+  flex-wrap: wrap;
+  margin: 10px 10px 6px;
+}
+.rp-tl-panel {
+  overflow-y: auto;
+  min-height: 0;
+}
+.rp-empty {
+  padding: 16px;
+}
+.rp-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+.rp-item {
+  position: relative;
+  border-left: 3px solid transparent;
+}
+.rp-item.is-past {
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.rp-item.is-active {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+.rp-item-btn {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.rp-item-btn:hover {
+  background: var(--surface-2);
+}
+.rp-item-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.rp-item-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.rp-kind-error .rp-item-icon,
+.rp-level-error .rp-item-icon {
+  background: color-mix(in srgb, var(--lv-error) 14%, transparent);
+  color: var(--lv-error);
+}
+.rp-level-warning .rp-item-icon,
+.rp-kind-slowClick .rp-item-icon,
+.rp-kind-multiClick .rp-item-icon {
+  background: color-mix(in srgb, var(--lv-warning) 16%, transparent);
+  color: var(--lv-warning);
+}
+.rp-kind-navigation .rp-item-icon {
+  background: color-mix(in srgb, var(--lv-info) 14%, transparent);
+  color: var(--lv-info);
+}
+.rp-item-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.rp-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.rp-item-kind {
+  font-weight: 600;
+}
+.rp-item-time {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.rp-item-msg {
+  font-size: 12.5px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-kind-error .rp-item-msg {
+  white-space: normal;
+  font-family: var(--font-ui);
+  color: var(--text);
+}
+.rp-item-link {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.rp-kind-error .rp-item-btn {
+  padding-bottom: 26px;
+}
+.rp-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.rp-status.is-bad {
+  color: var(--lv-error);
+  background: color-mix(in srgb, var(--lv-error) 12%, transparent);
+}
+
+/* --- settings and event section ------------------------------------------------------------ */
+
+.rp-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+.rp-toggle-hint {
+  margin-top: 2px;
+  max-width: 560px;
+}
+.rp-privacy {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.rp-privacy svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+.rp-privacy p {
+  margin: 0 0 6px;
+}
+.rp-privacy p:last-child {
+  margin: 0;
+}
+.rp-usage {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.rp-usage > div {
+  display: grid;
+  gap: 2px;
+}
+.rp-drops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.rp-drops li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.rp-event-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* A4: what is dropped while recordings are off, inside the first-run guide. */
+.rp-dropped {
+  color: var(--muted);
+}
+}

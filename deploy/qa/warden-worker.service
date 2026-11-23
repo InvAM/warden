@@ -1,0 +1,16 @@
+[Unit]
+Description=Warden worker (alerts + retention)
+After=network.target
+
+[Service]
+User=admin
+Group=www-data
+WorkingDirectory=/var/www/html/warden/backend
+EnvironmentFile=/var/www/html/warden/backend/.env
+ExecStart=/var/www/html/warden/backend/venv/bin/python manage.py warden_worker
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

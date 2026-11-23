@@ -1,0 +1,27 @@
+# compiler: R8
+# compiler_version: 8.5.35
+# min_api: 24
+# pg_map_id: 8c2c2a4
+# common_typos_disable
+# {"id":"com.android.tools.r8.mapping","version":"2.2"}
+pe.pattern.shop.CheckoutActivity -> pe.pattern.shop.a:
+# {"id":"sourceFile","fileName":"CheckoutActivity.kt"}
+    android.widget.Button payButton -> a
+    1:1:void <init>():12:12 -> <init>
+    1:4:void onCreate(android.os.Bundle):20:23 -> onCreate
+    5:5:void onCreate(android.os.Bundle):25:25 -> onCreate
+    1:1:void onPayClicked(android.view.View):30:30 -> b
+    2:2:int pe.pattern.shop.cart.CartTotals.total(java.util.List):18:18 -> b
+    2:2:void onPayClicked(android.view.View):31 -> b
+    3:3:void onPayClicked(android.view.View):33:33 -> b
+pe.pattern.shop.cart.CartTotals -> pe.pattern.shop.b.a:
+# {"id":"sourceFile","fileName":"CartTotals.kt"}
+    1:3:int total(java.util.List):15:17 -> a
+    4:4:int pe.pattern.shop.cart.PriceRules.discount(int):40:40 -> a
+    4:4:int total(java.util.List):18 -> a
+pe.pattern.shop.cart.PriceRules -> pe.pattern.shop.b.b:
+# {"id":"sourceFile","fileName":"PriceRules.kt"}
+    1:2:int discount(int):40:41 -> a
+pe.pattern.shop.InvalidCartException -> pe.pattern.shop.c:
+# {"id":"sourceFile","fileName":"InvalidCartException.kt"}
+    1:1:void <init>(java.lang.String):5:5 -> <init>

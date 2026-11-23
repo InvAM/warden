@@ -1,0 +1,393 @@
+@layer legacy {
+/* Platform console (Pattern) and the project transfer dialog. Uses the shared brand tokens. */
+
+.console-panel {
+  min-width: 0;
+}
+.console-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+.console-subtitle {
+  margin: 18px 0 8px;
+}
+.console-empty {
+  margin: 0;
+  padding: 8px 0;
+}
+.console-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.console-toolbar .search-box {
+  flex: 1 1 320px;
+  max-width: 420px;
+}
+
+/* Organizations table: fixed layout, the same width for every data column, text centered under its header. */
+.console-table {
+  table-layout: fixed;
+  /* Fixed columns need room: under this width the table scrolls sideways instead of piling its columns. */
+  min-width: 680px;
+}
+.console-table .console-col-name {
+  width: 30%;
+}
+.console-table .console-col-action {
+  width: 44px;
+}
+.console-table th,
+.console-table td {
+  padding: 12px 14px;
+  text-align: center;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.console-table th:first-child,
+.console-table td:first-child,
+.console-table th:nth-child(2),
+.console-table td:nth-child(2) {
+  text-align: left;
+}
+.console-row {
+  cursor: pointer;
+}
+.console-row:hover > td {
+  background: var(--surface-2);
+}
+.console-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.console-link {
+  justify-self: start;
+  padding: 0;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+}
+.console-link:hover {
+  text-decoration: underline;
+}
+.console-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.console-badges:empty {
+  display: none;
+}
+.console-owner {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.console-warn {
+  color: var(--lv-warning);
+  font-weight: 550;
+}
+
+/* People and projects lists. */
+.console-people,
+.console-projects,
+.console-audit {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.console-people > li,
+.console-projects > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.console-people > li:last-child,
+.console-projects > li:last-child,
+.console-audit > li:last-child {
+  border-bottom: 0;
+}
+.console-who {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.console-who > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.console-who-name {
+  font-weight: 600;
+  color: var(--text);
+}
+.console-role {
+  width: 160px;
+  flex: none;
+}
+.console-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.console-audit > li {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Forms. */
+.console-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr);
+  gap: 12px 16px;
+}
+.console-invite-access,
+.console-invite-actions,
+.console-invite .form-error {
+  grid-column: 1 / -1;
+}
+.console-invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.console-new-project {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) auto;
+  align-items: end;
+  gap: 12px 16px;
+}
+.console-new-project .form-error {
+  grid-column: 1 / -1;
+}
+.console-policy {
+  display: grid;
+  gap: 18px;
+}
+.console-policy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.console-policy-row p {
+  margin: 2px 0 0;
+}
+.console-command {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-s);
+  background: var(--surface-2);
+}
+.console-command code {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+/* Transfer dialog. */
+.transfer-summary {
+  display: grid;
+  gap: 16px;
+}
+.transfer-summary .sub-title {
+  margin: 0 0 8px;
+}
+.transfer-moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.transfer-moves > div {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-s);
+}
+.transfer-moves dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.transfer-moves dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.transfer-changes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.transfer-changes li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+}
+.transfer-count {
+  flex: none;
+  min-width: 34px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.transfer-notes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-s);
+  background: var(--accent-soft);
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.transfer-notes li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.transfer-notes svg {
+  flex: none;
+  position: relative;
+  top: 2px;
+}
+
+@media (max-width: 640px) {
+  .console-invite,
+  .console-new-project {
+    grid-template-columns: 1fr;
+  }
+  .console-audit > li {
+    grid-template-columns: 1fr;
+  }
+  .console-people > li,
+  .console-projects > li {
+    flex-wrap: wrap;
+  }
+  .console-role {
+    width: 100%;
+  }
+}
+
+/* Warden · Administración: standalone shell (no organization sidebar). */
+.admin-shell {
+  min-height: 100vh;
+  background: var(--bg);
+}
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.admin-brand {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.admin-brand-sep {
+  color: var(--muted);
+}
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-topbar-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-s);
+  font-size: 13px;
+  color: var(--text-2);
+}
+.admin-topbar-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.admin-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px 0 4px;
+  border-radius: var(--r-s);
+  color: var(--text);
+}
+.admin-user:hover {
+  background: var(--surface-2);
+}
+.admin-user-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-3, var(--surface-2));
+  font-size: 11px;
+  font-weight: 700;
+}
+.admin-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.admin-user-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.admin-main {
+  padding: 28px 20px 48px;
+}
+.admin-main > .page {
+  margin: 0 auto;
+}
+.console-audit-note {
+  margin: 0 0 8px;
+}
+}

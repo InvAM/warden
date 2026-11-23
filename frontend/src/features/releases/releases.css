@@ -1,0 +1,516 @@
+@layer legacy {
+/* Releases, artifacts, debug files and API tokens (feature: releases). Uses the brand tokens from index.css. */
+
+.rel-panel {
+  padding: 6px 0 0;
+}
+.rel-panel .state {
+  margin: 16px 22px 22px;
+}
+.rel-table td,
+.rel-table th {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.rel-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+th.rel-num {
+  text-align: right;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.break {
+  word-break: break-all;
+}
+.rel-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.rel-version:hover .mono {
+  text-decoration: underline;
+  color: var(--accent-text);
+}
+.rel-sub {
+  margin-top: 2px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
+/* Debug files: search grows, the type select keeps a fixed width beside it (under it on phones). */
+.difs-body .filters {
+  flex-wrap: nowrap;
+}
+.difs-body .filters [data-slot="native-select"] {
+  flex: none;
+  width: 220px;
+}
+.difs-body .state {
+  min-width: 0;
+}
+.difs-body .state > * {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  .difs-body .filters {
+    flex-wrap: wrap;
+  }
+  .difs-body .filters [data-slot="native-select"] {
+    width: 100%;
+  }
+}
+.rel-chip {
+  font-size: 11px;
+  border-radius: var(--r-xs);
+  padding: 0 6px;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.rel-deploys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rel-env {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 9px 1px 4px;
+  white-space: nowrap;
+}
+.rel-env-name {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+/* detail */
+.rel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  word-break: break-all;
+}
+.rel-summary {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+.rel-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.rel-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.rel-meta dt {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.rel-meta dd {
+  margin: 0;
+  font-size: 13.5px;
+  word-break: break-word;
+}
+.rel-tabs-panel {
+  padding-top: 8px;
+}
+.rel-tab-body {
+  padding-top: 16px;
+}
+.rel-h3 {
+  font-size: 14px;
+  margin: 18px 0 8px;
+}
+
+/* commits */
+.commit-list,
+.suspect-list,
+.rel-issue-list,
+.bundle-files,
+.token-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.commit-list > li,
+.rel-issue-list > li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.commit-list > li:last-child,
+.rel-issue-list > li:last-child {
+  border-bottom: 0;
+}
+.commit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.commit-title {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.commit-sha {
+  font-size: 12px;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-radius: var(--r-xs);
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+.commit-meta {
+  margin-top: 2px;
+}
+.commit-files {
+  margin-top: 6px;
+}
+.commit-files summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.commit-files ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.change {
+  display: inline-block;
+  width: 18px;
+  text-align: center;
+  margin-right: 6px;
+  border-radius: var(--r-xs);
+  font-weight: 600;
+}
+.change-A {
+  color: var(--accent-text);
+}
+.change-M {
+  color: var(--lv-warning);
+}
+.change-D {
+  color: var(--lv-error);
+}
+
+/* issues of a release */
+.rel-issue-list > li {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+}
+.rel-issue-main {
+  display: grid;
+  min-width: 0;
+}
+.rel-issue-title {
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* artifacts */
+.rel-artifacts {
+  display: grid;
+  gap: 10px;
+}
+.bundle {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 10px 14px;
+}
+.bundle summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.bundle-files {
+  margin-top: 8px;
+}
+.bundle-files li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.file-type {
+  font-size: 11.5px;
+  border-radius: 999px;
+  padding: 0 8px;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.file-type.is-map {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.difs-body {
+  margin-top: 16px;
+}
+
+/* issue sidebar: suspect commits */
+.suspect-list {
+  display: grid;
+  gap: 12px;
+}
+.suspect-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+.suspect-files .mono {
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.next-release-pending {
+  border: 1px dashed var(--accent);
+  color: var(--accent-text);
+}
+
+/* event section: symbolication */
+.symb-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  margin: 0 0 10px;
+}
+.symb-summary > svg {
+  color: var(--accent);
+}
+.symb-map {
+  font-size: 11.5px;
+}
+.symb-errors {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.symb-errors li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.symb-errors li > svg {
+  color: var(--lv-warning);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.symb-errors .mono {
+  overflow-wrap: anywhere;
+}
+.symb-raw {
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 12px;
+}
+
+/* tokens */
+.token-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.token-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 10px 14px;
+}
+.token-item > [data-slot="button"] {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.token-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+.token-scopes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.token-scope {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 0 7px;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.token-new {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.token-new p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.token-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  padding: 6px 8px;
+}
+.token-value code {
+  flex: 1;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.token-form {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.token-scope-picker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.scope-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.scope-row code {
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .rel-stats {
+    gap: 18px;
+  }
+  .rel-issue-list > li {
+    grid-template-columns: auto 1fr;
+  }
+  .token-item {
+    grid-template-columns: 1fr;
+  }
+  .token-item > [data-slot="button"] {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+/* ---------------------------------------------------------------- A3: what matters stands out */
+
+/* Zeros stay legible (AA with --muted) but lose weight, so non-zero values carry the row. */
+.rel-zero {
+  color: var(--muted);
+  font-weight: 400;
+}
+.rel-hot {
+  display: inline-block;
+  min-width: 26px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 650;
+  text-align: center;
+}
+.rel-hot-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.rel-hot-warn {
+  background: var(--warn-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #d79b00 45%, transparent);
+}
+.rel-unreleased {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Detail: tabs with nothing inside read as quiet; KPI zeros too. */
+.rel-tabs-panel .tab:not(.is-selected):has(.rel-tab-zero) {
+  color: var(--muted);
+}
+.rel-tabs-panel .tab:not(.is-selected):has(.rel-tab-zero) .tab-count {
+  opacity: 0.6;
+}
+.rel-stats .stat.is-zero .stat-value {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Detail: danger zone, away from the everyday actions. */
+.rel-danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--border));
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.rel-danger h2 {
+  margin: 0 0 2px;
+  font-size: 14px;
+}
+.rel-danger p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+}

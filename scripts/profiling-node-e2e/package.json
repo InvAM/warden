@@ -1,0 +1,13 @@
+{
+  "name": "warden-profiling-node-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Manual check: @sentry/node + @sentry/profiling-node (transaction and continuous profiling) against a running Warden",
+  "scripts": {
+    "start": "node profile.mjs"
+  },
+  "dependencies": {
+    "@sentry/node": "11.2.0",
+    "@sentry/profiling-node": "11.2.0"
+  }
+}

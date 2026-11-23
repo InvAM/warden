@@ -1,0 +1,710 @@
+@layer legacy {
+/* Trazabilidad: list + scenario in one page, and the "Mejoras sugeridas" list. */
+
+/* The top bar is 56px. The list sticks 12px under it and always fits between it and the page's bottom
+   padding, so it never slides under the bar when the page reaches its end. */
+.tz-page {
+  --tz-top: 68px;
+  --tz-bottom: 24px;
+  --tz-pane-h: calc(100dvh - var(--tz-top) - var(--tz-bottom));
+  padding-bottom: var(--tz-bottom);
+}
+.tz {
+  display: grid;
+  grid-template-columns: clamp(280px, 28%, 360px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.tz-list,
+.tz-detail {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.tz-list {
+  position: sticky;
+  top: var(--tz-top);
+  display: flex;
+  flex-direction: column;
+  max-height: var(--tz-pane-h);
+  overflow: hidden;
+}
+/* Filters: one bar across the page. Row 1: search and the two selects. Row 2: the chip groups. */
+.tz-filters {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--surface);
+}
+.tz-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  min-width: 0;
+}
+.tz-filters-top {
+  gap: 8px;
+}
+.tz-search {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.tz-search > svg {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.tz-filter-label {
+  flex: none;
+  margin-right: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+.tz-chip {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-comp, 120ms) var(--ease-out, ease-out),
+    border-color var(--dur-comp, 120ms) var(--ease-out, ease-out);
+}
+.tz-chip:hover {
+  background: var(--surface-2);
+}
+.tz-chip[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--surface);
+}
+.tz-items {
+  flex: 1;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+.tz-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tz-item:hover {
+  background: var(--surface-2);
+}
+.tz-item[aria-current="true"] {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.tz-item:focus-visible,
+.tz-chip:focus-visible,
+.tz-errcard:focus-visible,
+.tz-error-head:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.tz-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.tz-item.is-error .tz-dot {
+  background: var(--danger-solid);
+}
+.tz-item-main {
+  display: grid;
+  min-width: 0;
+}
+.tz-item-name {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tz-item-meta,
+.tz-item-time {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tz-item-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tz-item-time {
+  white-space: nowrap;
+}
+.tz-item.is-error .tz-item-state {
+  color: var(--lv-error);
+  font-weight: 600;
+}
+.tz-kind {
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.tz-kind.k-ai {
+  background: color-mix(in srgb, var(--perf-s6) 18%, var(--surface));
+  color: color-mix(in srgb, var(--perf-s6) 75%, var(--text));
+}
+.tz-none,
+.tz-more {
+  margin: 12px;
+}
+
+.tz-detail {
+  min-height: var(--tz-pane-h);
+  padding: 18px 20px 24px;
+}
+/* Every block inside the detail may shrink: a long code line scrolls in its own box, never widens the page. */
+.tz-scn,
+.tz-view,
+.tz-view > *,
+.tz-tree {
+  min-width: 0;
+}
+.tz-empty {
+  display: grid;
+  gap: 10px;
+  place-items: center;
+  align-content: center;
+  min-height: 380px;
+  color: var(--muted);
+  text-align: center;
+}
+.tz-back {
+  display: none;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.tz-scn-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tz-scn-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  margin: 6px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tz-status {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.tz-status.is-ok {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.tz-status.is-error {
+  background: var(--danger-soft);
+  color: var(--lv-error);
+}
+.tz-view {
+  margin-top: 16px;
+  animation: fade-in 160ms var(--ease-out);
+}
+.tz-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.tz-h {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.tz-errcard {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--lv-error) 35%, var(--border));
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--danger-soft) 50%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tz-errcard-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tz-link {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tz-more-errors {
+  margin-top: 6px;
+}
+.tz-allgood {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.tz-also {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tz-also button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.tz-also button:hover {
+  background: var(--surface-2);
+}
+
+/* The tree is a size container: next to the step panel it is narrow, so it stacks each time lane under its
+   step (see `@container rt-tree` in run.css) instead of cutting the names. */
+.tz-tree {
+  container: rt-tree / inline-size;
+}
+.tz-steps.has-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 46%);
+  gap: 16px;
+  align-items: start;
+}
+.tz-step {
+  position: sticky;
+  top: var(--tz-top);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  scroll-margin-top: var(--tz-top);
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+.tz-step-head {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.tz-step-head .tz-h {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.tz-x {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tz-errors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.tz-error,
+.tz-airun {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.tz-airun {
+  padding: 14px;
+}
+.tz-airun .run-opinions {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.tz-error-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tz-error-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 14px 16px;
+  border-top: 1px solid var(--border);
+}
+.tz-error-body > .tz-h:first-child {
+  margin-top: 12px;
+}
+
+.tz-logs {
+  display: grid;
+  gap: 1px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.tz-logs li {
+  display: grid;
+  grid-template-columns: 64px 52px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+.tz-logs li:hover {
+  background: var(--surface-2);
+}
+.tz-logs time,
+.tz-log-sev {
+  color: var(--muted);
+}
+.tz-log-body {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.tz-logs .lv-error .tz-log-sev,
+.tz-logs .lv-fatal .tz-log-sev {
+  color: var(--lv-error);
+  font-weight: 700;
+}
+.tz-logs .lv-warn .tz-log-sev,
+.tz-logs .lv-warning .tz-log-sev {
+  color: var(--lv-warning);
+  font-weight: 700;
+}
+
+/* Narrow: one pane at a time, still the same page. */
+@media (max-width: 1100px) {
+  .tz-cols,
+  .tz-steps.has-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tz-step {
+    position: static;
+  }
+}
+/* Small screens: each chip group is one line that scrolls sideways; the selects share a row. */
+@media (max-width: 640px) {
+  .tz-filters-row {
+    gap: 8px;
+  }
+  .tz-search {
+    flex-basis: 100%;
+  }
+  .tz-filters-top > button {
+    flex: 1 1 0;
+    width: auto;
+  }
+  .tz-chips {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    margin-inline: -12px;
+    padding-inline: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tz-chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .tz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tz-list {
+    position: static;
+    max-height: none;
+  }
+  .tz-detail {
+    min-height: 0;
+  }
+  .tz-page.has-sel .tz-list {
+    display: none;
+  }
+  .tz-page:not(.has-sel) .tz-detail {
+    display: none;
+  }
+  .tz-back {
+    display: inline-flex;
+  }
+  .tz-detail {
+    padding: 14px;
+  }
+  .tz-logs li {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+  .tz-log-sev {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------- Mejoras sugeridas */
+
+.sg-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sg-item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.sg-ico {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.sg-item.is-warn .sg-ico {
+  background: var(--warn-soft);
+  color: var(--lv-warning);
+}
+.sg-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.sg-tag {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.sg-detail {
+  margin: 3px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sg-where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.sg-where code {
+  overflow-wrap: anywhere;
+}
+.sg-hint {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r);
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.sg-hint > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+/* IA inside Trazabilidad: the project panorama (nothing selected) and the facts of one run. */
+.tz-ai {
+  padding: 16px 18px;
+}
+.tz-ai-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.tz-ai-head p {
+  max-width: 62ch;
+  margin: 4px 0 0;
+}
+.tz-item-ai {
+  display: block;
+  margin-top: 1px;
+}
+.tz-ai,
+.tz-ai > * {
+  min-width: 0;
+}
+/* Six tiles in the detail pane: three per row (two on narrow panes), never four plus two. */
+.tz-ai .perf-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.tz-ai-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px 28px;
+  margin: 10px 0 16px;
+}
+.tz-ai-facts .run-group-list li {
+  flex-wrap: wrap;
+}
+.tz-chip svg {
+  vertical-align: -1px;
+}
+
+/* HTTP method next to the kind, and what was said in an AI step. */
+.tz-method {
+  font-family: var(--font-mono);
+}
+.tz-conv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.tz-conv-note {
+  margin: 0;
+}
+.tz-msg {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-2);
+}
+.tz-msg.is-assistant {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.tz-msg.is-tool {
+  border-style: dashed;
+}
+.tz-msg-role {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tz-msg-text {
+  max-height: 260px;
+  margin: 0;
+  overflow: auto;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tz-msg-text.is-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+}

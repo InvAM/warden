@@ -1,0 +1,24 @@
+Django==6.1.2
+djangorestframework==3.18.3
+gunicorn==26.2.0
+psycopg[binary]==3.3.6
+whitenoise==6.12.0
+google-auth==2.62.0
+requests==2.34.2
+brotli==1.2.0
+dj-database-url==3.1.2
+# SAML SSO (access feature). Wheels for win_amd64 and manylinux_2_28 x86_64 bundle libxml2/xmlsec1;
+# lxml and xmlsec must link the same libxml2 version, so keep both pinned together.
+python3-saml==1.16.0
+xmlsec==1.3.17
+lxml==6.1.3
+isodate==0.7.2
+cryptography==50.0.2
+croniter==6.2.4
+python-dateutil==2.9.0.post0
+# Privacy scrubbing: regex with timeouts (custom rules can never hang ingestion). Wheels for cp313 linux/win.
+regex==2026.9.29
+# Native symbolication (ELF debug files).
+pyelftools==0.33
+# Logs: snappy block decompression for the Loki protobuf push API. Wheels for cp313 manylinux_2_28 x86_64 / win.
+cramjam==2.13.0

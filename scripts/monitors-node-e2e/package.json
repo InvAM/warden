@@ -1,0 +1,12 @@
+{
+  "name": "warden-monitors-node-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Manual check: @sentry/node cron APIs (withMonitor / captureCheckIn) against a running Warden",
+  "scripts": {
+    "start": "node with-monitor.mjs"
+  },
+  "dependencies": {
+    "@sentry/node": "11.2.0"
+  }
+}

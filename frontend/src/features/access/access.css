@@ -1,0 +1,763 @@
+@layer legacy {
+/* Access feature: teams, security, audit log, SSO login. Uses the shared brand tokens. */
+
+/* Lists of teams / projects */
+.access-list {
+  display: grid;
+  margin-top: 4px;
+}
+.access-list > li + li {
+  border-top: 1px solid var(--border);
+}
+.access-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  min-width: 0;
+}
+.access-row-link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-s);
+  padding-inline: 8px;
+  margin-inline: -8px;
+  transition: background 0.12s;
+}
+.access-row-link:hover {
+  background: var(--surface-2);
+}
+.access-row-link > svg {
+  color: var(--muted);
+  flex: none;
+}
+.access-row-main {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.access-row-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.access-team-tile {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--r-s);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+}
+.access-create {
+  margin: 0 0 14px;
+}
+.access-create [data-slot="native-select"],
+.access-create [data-slot="input"] {
+  flex: 1;
+  min-width: 0;
+}
+.access-empty {
+  padding: 6px 0 2px;
+}
+
+/* Notes */
+.access-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.access-note > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.access-note.is-closed {
+  background: var(--accent-soft);
+}
+.access-note.is-closed > svg {
+  color: var(--accent-text);
+}
+.access-note strong {
+  color: var(--text);
+}
+
+/* Security page */
+.access-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.access-toggle-row p {
+  margin-top: 2px;
+  max-width: 560px;
+}
+.access-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: -6px 0 18px;
+}
+.access-copy-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.access-copy-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--r-s);
+  background: var(--surface-2);
+}
+.access-copy-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.access-copy-value {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+  background: none !important;
+  padding: 0 !important;
+}
+.access-copy-hint {
+  grid-column: 2 / -1;
+}
+.access-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.access-mode {
+  justify-self: start;
+}
+.access-wide {
+  max-width: none;
+}
+.access-idp-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+}
+.access-idp-summary code {
+  overflow-wrap: anywhere;
+}
+.access-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.access-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.access-actions {
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.access-token {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border-radius: var(--r);
+  background: var(--warn-soft);
+  font-size: 13.5px;
+}
+.access-token .dsn-value {
+  font-family: var(--font-mono);
+}
+
+/* Audit log */
+.access-audit {
+  padding: 16px 18px 10px;
+}
+.access-filters {
+  margin-bottom: 12px;
+}
+.access-actor-filter {
+  flex: 0 1 260px;
+}
+.access-total {
+  margin-left: auto;
+}
+.access-actor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.access-target {
+  overflow-wrap: anywhere;
+}
+.access-details {
+  color: var(--text-2);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+/* Login: "Entrar con SSO" */
+.access-sso {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.access-sso-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.access-sso-divider::before,
+.access-sso-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+@media (max-width: 820px) {
+  .access-copy-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .access-copy-label {
+    grid-column: 1 / -1;
+  }
+  .access-copy-hint {
+    grid-column: 1 / -1;
+  }
+  .access-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .access-total {
+    margin-left: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- A8: roles explained */
+
+.invite-form:has(.role-picker) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.role-picker {
+  border: 0;
+  margin: 4px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.role-picker > legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+.role-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+.role-card {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-comp) var(--ease-out),
+    background var(--dur-micro);
+}
+.role-card:hover {
+  border-color: var(--border-strong);
+}
+.role-card.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.role-card-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.role-card:has(.role-card-radio:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.role-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+}
+.role-card-head > svg {
+  color: var(--muted);
+}
+.role-card.is-on .role-card-head > svg {
+  color: var(--accent-text);
+}
+.role-card-name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.role-card-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: transparent;
+  transition:
+    background var(--dur-micro),
+    border-color var(--dur-micro),
+    transform var(--dur-comp) var(--ease-spring);
+}
+.role-card.is-on .role-card-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  transform: scale(1.06);
+}
+.role-card-sum {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.role-card-can {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+.role-card-can li::before {
+  content: "· ";
+}
+.invitations-note {
+  margin: -4px 0 8px;
+}
+
+/* N3: "this section is for admins" — who to ask. */
+.access-askers {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------- A8: audit log as a timeline */
+
+.audit-timeline {
+  gap: 18px;
+  padding: 4px 0 8px;
+}
+.audit-day-label {
+  position: sticky;
+  top: 56px; /* below the sticky top bar (h-14) */
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 6px;
+  padding: 6px 0;
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.audit-list {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The rail: one quiet line the nodes hang from. */
+.audit-list::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+.audit-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+}
+.audit-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+}
+.audit-item.tone-security .audit-node {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.audit-item.tone-key .audit-node {
+  color: var(--text);
+}
+.audit-item.is-danger .audit-node {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  background: var(--danger-soft);
+}
+.audit-card {
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  transition: background var(--dur-micro);
+}
+.audit-item:hover .audit-card {
+  background: var(--surface-2);
+}
+.audit-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  line-height: 1.45;
+}
+.audit-line .access-actor {
+  font-weight: 600;
+}
+.audit-verb {
+  color: var(--text-2);
+}
+.audit-target {
+  overflow-wrap: anywhere;
+}
+.audit-card .access-details {
+  margin: 3px 0 0;
+}
+.audit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.audit-code {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+@media (max-width: 820px) {
+  .audit-code {
+    margin-left: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- R3: SAML stepper */
+/* Markers on a vertical rail; each segment lights up when its step is done. */
+.sso-readonly {
+  margin: 0 0 14px;
+}
+.sso-steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.sso-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 14px;
+  padding-bottom: 20px;
+}
+.sso-step:last-child {
+  padding-bottom: 0;
+}
+.sso-step-rail {
+  position: absolute;
+  left: 13px;
+  top: 32px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.sso-step:last-child .sso-step-rail {
+  display: none;
+}
+.sso-step-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 420ms var(--ease-out);
+}
+.sso-step.is-done .sso-step-rail-fill {
+  transform: scaleY(1);
+}
+.sso-step-marker {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  transition:
+    background-color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+.sso-step.is-current .sso-step-marker {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.sso-step.is-done .sso-step-marker {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.sso-step-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: inherit;
+}
+.sso-step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% + 12px);
+  min-height: 28px;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.sso-step-head:hover {
+  background: var(--surface-2);
+}
+.sso-step-head:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.sso-step.is-pending .sso-step-name {
+  color: var(--text-2);
+}
+.sso-step-name {
+  flex: 1;
+  min-width: 0;
+}
+.sso-step-state {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.sso-step-state.is-current {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.sso-step-state.is-done {
+  color: var(--accent-text);
+  background: transparent;
+}
+.sso-step-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform var(--dur-comp) var(--ease-out);
+}
+.sso-step.is-open .sso-step-chevron {
+  transform: rotate(180deg);
+}
+.sso-step-summary {
+  grid-column: 2;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.sso-step-summary code {
+  font-size: 12px;
+}
+.sso-step-body {
+  grid-column: 2;
+  display: grid;
+  gap: 16px;
+  padding-top: 14px;
+  animation: reveal-in 320ms var(--ease-out) backwards;
+}
+.sso-step-body[hidden] {
+  display: none;
+}
+.sso-step-body .access-copy-list {
+  margin-bottom: 0;
+}
+.sso-step-body .access-fieldset {
+  display: grid;
+  gap: 16px;
+}
+.sso-step-lead {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.sso-step-actions {
+  margin-top: 0;
+  justify-content: flex-start;
+}
+.sso-sub {
+  margin: 4px 0 -6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sso-callout {
+  margin: 0;
+  justify-self: start;
+}
+.sso-test {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  border: 1px dashed var(--border);
+  font-size: 13.5px;
+}
+.sso-test.is-ready {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.sso-test-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.sso-test.is-ready .sso-test-icon {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.sso-test-text {
+  display: grid;
+  gap: 2px;
+}
+.sso-require-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+}
+.sso-require-warn svg {
+  flex: none;
+  margin-top: 2px;
+}
+@media (max-width: 640px) {
+  .sso-step-state {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sso-step-rail-fill,
+  .sso-step-marker,
+  .sso-step-chevron,
+  .role-card,
+  .role-card-check {
+    transition: none;
+  }
+  .sso-step-body {
+    animation: fade-in 120ms ease backwards;
+  }
+}
+
+@media (max-width: 820px) {
+  .access-create [data-slot="native-select"],
+  .access-create [data-slot="input"] {
+    flex: none;
+  }
+  .invite-form:has(.role-picker) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Platform console tables keep one line per cell and scroll sideways on phones (the columns collapsed
+   onto each other). */
+.console-table th,
+.console-table td {
+  white-space: nowrap;
+}
+}

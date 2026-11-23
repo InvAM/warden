@@ -1,0 +1,1302 @@
+@layer legacy {
+/* =====================================================================
+   "Faro nocturno" — the experience layer on top of main's components.
+   Motion explains a change of state and never blocks: entrances use
+   `animation-fill-mode: backwards` (never `both`/`forwards` on anything that
+   stays on screen: a leftover transform breaks `position: fixed` popovers),
+   and everything collapses to short fades under prefers-reduced-motion
+   (end of file). Tokens live in index.css.
+   ===================================================================== */
+
+/* The sidebar (and its phone sheet) stays dark in the light theme: use the dark theme's focus colour there,
+   or the light #007A45 ring is ~2:1 on the dark background. */
+.bg-sidebar {
+  --focus: var(--beam-light);
+}
+
+/* Tooltips are inverted (bg-foreground / text-background): the page's dark code chip would be unreadable there. */
+[data-slot="tooltip-content"] code {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------- P1: toasts with undo */
+
+.toast {
+  position: relative;
+  overflow: hidden;
+  color: #f7f6f2;
+  border: 1px solid #1e2631;
+  animation: toast-in var(--dur-comp) var(--ease-out) backwards;
+}
+.toast .toast-msg {
+  flex: 1;
+}
+.toast.has-action {
+  align-items: center;
+  padding-block: 8px;
+}
+.toast-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-s);
+  border: 1px solid #2a3441;
+  background: #141a22;
+  color: var(--beam-light);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  flex: none;
+  transition: background-color var(--dur-micro), border-color var(--dur-micro);
+}
+.toast-action:hover {
+  background: #1b222c;
+  border-color: var(--green);
+}
+.toast-action:focus-visible,
+.toast-close:focus-visible {
+  outline-color: var(--beam-light);
+}
+.toast-kbd {
+  margin-left: 2px;
+  min-width: 18px;
+  height: 18px;
+  font-size: 10.5px;
+  color: #b7c2cd;
+  background: #0b0f14;
+  border-color: #2a3441;
+}
+/* Countdown: how long you still have to undo. Pauses on hover/focus. */
+.toast-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(0, 194, 111, 0.7);
+  transform-origin: left;
+  animation: toast-timer var(--toast-ms, 5000ms) linear forwards;
+}
+.toast.is-paused .toast-timer {
+  animation-play-state: paused;
+}
+@keyframes toast-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------------------------------------------------------------- P2: confirm dialog */
+
+.dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.confirm-type {
+  position: relative;
+}
+.confirm-type-ok {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  color: var(--accent-text);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity var(--dur-micro), transform var(--dur-comp) var(--ease-spring);
+  pointer-events: none;
+}
+.confirm-type.is-match .confirm-type-ok {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- S1: command palette */
+
+.cmdk-overlay {
+  background: rgba(7, 9, 13, 0.55);
+  backdrop-filter: blur(3px);
+  animation: fade-in var(--dur-comp) var(--ease-out) backwards;
+}
+.cmdk-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: min(560px, 76vh);
+  border-radius: var(--r-l);
+  background: var(--elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-pop), 0 0 0 1px color-mix(in srgb, var(--green) 18%, transparent);
+  overflow: hidden;
+  animation: cmdk-in var(--dur-comp) var(--ease-out) backwards;
+}
+@keyframes cmdk-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+}
+.cmdk-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.cmdk-input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.cmdk-input:focus-visible {
+  outline: none;
+}
+.cmdk-search:focus-within {
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--focus) 70%, transparent);
+}
+.cmdk-list {
+  overflow-y: auto;
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+.cmdk-group {
+  padding: 10px 10px 4px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cmdk-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--r-s);
+  cursor: pointer;
+  font-size: 14px;
+}
+.cmdk-item.is-active {
+  background: var(--surface-2);
+}
+.cmdk-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(0, 194, 111, 0.6);
+}
+.cmdk-icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  color: var(--muted);
+}
+.cmdk-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmdk-hint {
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.cmdk-enter {
+  color: var(--muted);
+  flex: none;
+}
+.cmdk-status {
+  padding: 14px 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.cmdk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+.cmdk-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+@media (pointer: coarse) {
+  .cmdk-foot {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- S3: sidebar lamp, search */
+
+/* One lamp for the whole sidebar: it slides to the active page instead of jumping. */
+.side-lamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--green);
+  box-shadow: 0 0 10px 1px rgba(0, 194, 111, 0.6);
+  transition: transform var(--dur-page) var(--ease-out), height var(--dur-page) var(--ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+.side-lamp.is-instant {
+  transition: none;
+}
+.side-link-mark {
+  display: none;
+}
+.side-search kbd {
+  min-width: 18px;
+  height: 18px;
+  font-size: 10.5px;
+  background: var(--sb-raised);
+  border-color: var(--sb-line);
+  color: var(--sb-muted);
+}
+
+/* Arriving from the login sweep: the shell rises out of the light once. */
+.shell-root.is-entering > aside {
+  animation: shell-side-in 460ms var(--ease-out) backwards;
+}
+.shell-root.is-entering .shell-main {
+  animation: rise-in 420ms var(--ease-out) 90ms backwards;
+}
+@keyframes shell-side-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+/* ---------------------------------------------------------------- P5: load → content, stagger, counts */
+
+/* Skeletons wait a beat before showing: fast loads never flash a skeleton. */
+.loading-block {
+  animation: fade-in 220ms var(--ease-out) 120ms backwards;
+}
+.load-swap.is-revealed,
+.reveal-in {
+  animation: reveal-in 260ms var(--ease-out) backwards;
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+/* Short cascade for lists: first 10 items, 24 ms apart (max 216 ms). */
+.stagger > *,
+.stagger-item {
+  animation: rise-in 240ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 9) * 24ms);
+}
+.stagger > :nth-child(1) { --i: 0; }
+.stagger > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(7) { --i: 6; }
+.stagger > :nth-child(8) { --i: 7; }
+.stagger > :nth-child(9) { --i: 8; }
+
+/* Counts roll in the direction they moved, and glow for a moment. */
+.anim-count {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.anim-count-v {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.anim-count-v.is-up {
+  animation: count-up 320ms var(--ease-out) backwards, count-glow 900ms var(--ease-out);
+}
+.anim-count-v.is-down {
+  animation: count-down 320ms var(--ease-out) backwards, count-glow 900ms var(--ease-out);
+}
+@keyframes count-up {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+@keyframes count-down {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+@keyframes count-glow {
+  0%,
+  30% {
+    color: var(--accent-text);
+  }
+}
+
+/* ---------------------------------------------------------------- P3: empty states as onboarding */
+
+.state-empty {
+  position: relative;
+  overflow: hidden;
+  border: 1px dashed var(--border-strong);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%),
+    var(--surface);
+}
+.state-empty .state-icon {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+  color: var(--accent-text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent), 0 8px 22px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.state-main {
+  flex: 1;
+  min-width: 0;
+}
+.state-empty h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.state-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.state-link {
+  gap: 6px;
+}
+/* Guide layout: steps + snippet + actions, for "nothing here yet". */
+.state-empty.is-guide {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: 28px;
+}
+.state-empty.is-guide .state-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r);
+}
+.state-empty.is-guide h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+.state-steps {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.state-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.state-step-n {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.state-step-body {
+  padding-top: 2px;
+  color: var(--text-2);
+  min-width: 0;
+}
+.state-snippet {
+  margin-top: 16px;
+}
+.state-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+.state-foot .state-links {
+  margin-top: 0;
+}
+@media (max-width: 560px) {
+  .state-empty.is-guide {
+    padding: 20px 16px;
+  }
+}
+
+/* The lamp's beam sweeps around the icon: "we are looking". */
+.beam-search {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  isolation: isolate;
+}
+.beam-search.state-icon,
+.state-empty .beam-search.state-icon {
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+}
+.beam-search-cone {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--accent) 34%, transparent) 26deg, transparent 58deg);
+  mask: radial-gradient(circle, #000 30%, transparent 70%);
+  animation: beam-sweep 3.6s var(--ease-in-out) infinite alternate;
+  z-index: -1;
+  pointer-events: none;
+}
+.beam-search-core {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+@keyframes beam-sweep {
+  from {
+    transform: rotate(-70deg);
+  }
+  to {
+    transform: rotate(250deg);
+  }
+}
+
+/* ---------------------------------------------------------------- P4: save bar, create bar, live summary */
+
+.save-bar {
+  position: fixed;
+  /* The sidebar width (AppShell sets --shell-side: 264px, or 68px collapsed). */
+  left: var(--shell-side, 0px);
+  right: 0;
+  bottom: 18px;
+  z-index: 80;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+  pointer-events: none;
+  animation: save-in 260ms var(--ease-out) backwards;
+}
+.save-bar.is-leaving {
+  animation: save-out 180ms var(--ease-in-out) forwards;
+}
+.save-bar-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(640px, 100%);
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--r-l);
+  background: var(--ink);
+  color: #f7f6f2;
+  border: 1px solid #232c38;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
+  --focus: var(--beam-light);
+}
+.save-bar-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #ffb547;
+  box-shadow: 0 0 0 4px rgba(255, 181, 71, 0.16);
+}
+.save-bar-dot.is-ready {
+  background: var(--beam-light);
+  box-shadow: 0 0 0 4px rgba(92, 242, 176, 0.16);
+}
+.save-bar-msg {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.save-bar-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff9a9a;
+}
+.save-bar-actions {
+  display: flex;
+  gap: 6px;
+}
+@keyframes save-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes save-out {
+  to {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (max-width: 1023px) {
+  .save-bar {
+    left: 0;
+    padding: 0 12px;
+  }
+}
+@media (max-width: 560px) {
+  .save-bar-inner {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .save-bar-actions {
+    margin-left: auto;
+  }
+}
+
+/* The "Crear …" bar: hidden while the summary column sits beside the form; below 1100px it replaces the
+   in-flow primary button (mark that one `create-actions-wide`) so the action stays on screen at every width. */
+.create-bar,
+.create-bar-spacer {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .create-bar {
+    display: flex;
+  }
+  .create-bar-spacer {
+    display: block;
+    height: 72px;
+  }
+  .create-actions-wide {
+    display: none !important;
+  }
+}
+
+.live-summary {
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.live-summary-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.live-summary-title svg {
+  color: var(--accent-text);
+}
+.live-summary-foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.summary-term {
+  color: var(--text);
+  font-weight: 600;
+  border-radius: var(--r-xs);
+  padding: 0 2px;
+  margin: 0 -2px;
+  transition: background-color 600ms var(--ease-out), box-shadow 600ms var(--ease-out);
+}
+.summary-term.is-muted {
+  color: var(--muted);
+}
+.summary-term.is-warn {
+  color: var(--lv-warning);
+  background: var(--warn-soft);
+}
+.summary-term.is-changed {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition-duration: 80ms;
+}
+.form-summary-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+.form-summary-side {
+  position: sticky;
+  /* Below main's sticky top bar (56px). */
+  top: 80px;
+}
+@media (max-width: 1100px) {
+  .form-summary-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form-summary-side {
+    position: static;
+  }
+}
+
+/* A tab that holds unsaved edits. */
+.tab-dirty-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #ffb547;
+  box-shadow: 0 0 0 3px rgba(255, 181, 71, 0.18);
+  vertical-align: 2px;
+  animation: dot-in 220ms var(--ease-out) backwards;
+}
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* ---------------------------------------------------------------- P5: anchor nav with scrollspy */
+
+.anchor-rail {
+  position: sticky;
+  top: 80px;
+}
+.anchor-rail ul {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+.anchor-rail .anchor-link {
+  display: block;
+  padding: 6px 10px 6px 14px;
+  border-radius: var(--r-s);
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur-micro), background-color var(--dur-micro);
+}
+.anchor-rail .anchor-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.anchor-rail .anchor-link.is-active {
+  color: var(--text);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+.anchor-lamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: var(--h);
+  transform: translateY(var(--y));
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: transform var(--dur-page) var(--ease-out), height var(--dur-page) var(--ease-out);
+  z-index: 1;
+}
+.anchor-strip ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.anchor-strip .anchor-link {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-micro), background-color var(--dur-comp);
+}
+.anchor-strip .anchor-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.anchor-strip .anchor-link.is-active {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+@media (max-width: 960px) {
+  .anchor-lamp {
+    display: none;
+  }
+  .anchor-rail {
+    position: static;
+  }
+  .anchor-rail .anchor-link.is-active {
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+}
+
+/* I: sticky section map of the event, under main's sticky top bar. */
+.toc {
+  position: sticky;
+  top: 56px;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 8px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.toc::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- I: issues triage */
+
+/* Rows arrive in a short cascade (first 10 only), and leave by collapsing. */
+.issue-list > .issue-row {
+  animation: rise-in 260ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 20ms);
+}
+.issue-row.is-leaving {
+  animation: row-out 280ms var(--ease-in-out) forwards;
+  pointer-events: none;
+  overflow: hidden;
+}
+@keyframes row-out {
+  0% {
+    opacity: 1;
+    max-height: 120px;
+  }
+  45% {
+    opacity: 0;
+    transform: translateX(16px);
+    max-height: 120px;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(16px);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 0;
+  }
+}
+/* Keyboard cursor (j/k). */
+.issue-row.is-cursor {
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--focus) 55%, transparent);
+}
+/* Selection is neutral: green means "now/here", not "picked". */
+.issue-row.is-selected {
+  background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+}
+.issue-row.is-selected::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--text);
+  animation: sel-edge var(--dur-comp) var(--ease-out) backwards;
+  transform-origin: center;
+}
+@keyframes sel-edge {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+}
+.issues-head.has-selection {
+  background: var(--surface-3);
+}
+/* Quick actions appear on hover/focus, over the numbers column, left of the assignee column. */
+.row-quick {
+  position: absolute;
+  right: calc(18px + 44px + 12px);
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--elevated);
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: opacity var(--dur-micro), transform var(--dur-comp) var(--ease-out);
+}
+@media (max-width: 820px) {
+  .row-quick {
+    right: calc(12px + 32px + 12px);
+  }
+}
+@media (max-width: 600px) {
+  .row-quick {
+    right: 12px;
+  }
+}
+/* Touch screens have no hover: the floating quick actions would cover the row when it is tapped.
+   The same actions are in the selection bar and in the issue itself. */
+@media (hover: none), (max-width: 640px) {
+  .row-quick {
+    display: none;
+  }
+}
+.issue-row:hover .row-quick,
+.issue-row.is-cursor .row-quick,
+.row-quick:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.row-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.row-quick-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.row-quick-btn:first-child:hover {
+  color: var(--accent-text);
+}
+/* Touch: no hover, so the row's quick actions stay out of the way (the bulk bar and the issue page cover them). */
+@media (hover: none) {
+  .row-quick {
+    display: none;
+  }
+}
+.keys-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 18px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+}
+.keys-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.keys-toggle:hover {
+  color: var(--text);
+}
+.keys-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-2);
+  animation: rise-in var(--dur-comp) var(--ease-out) backwards;
+}
+.keys-list > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.keys-list dt {
+  display: inline-flex;
+  gap: 3px;
+}
+.keys-list dd {
+  margin: 0;
+}
+@media (pointer: coarse) {
+  .keys-bar {
+    display: none;
+  }
+}
+
+/* Issue header: status changes morph instead of jumping; the "···" menu sits last. */
+.status-pill {
+  transition: background-color var(--dur-page) var(--ease-out), color var(--dur-page) var(--ease-out),
+    border-color var(--dur-page) var(--ease-out);
+}
+.status-swap {
+  display: contents;
+}
+.status-swap > [data-slot="button"] {
+  animation: pop-swap var(--dur-comp) var(--ease-out) backwards;
+}
+@keyframes pop-swap {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.status-actions {
+  justify-content: flex-end;
+}
+.issue-tools {
+  display: contents;
+}
+.status-actions .issue-more {
+  order: 99;
+}
+.issue-tools:not(:empty)::before {
+  content: "";
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--border);
+}
+
+/* The failing line is the moment of the page. The light lands on it; the rest steps back. */
+.context tr.is-current {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent) 6%, transparent) 60%, transparent);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 3px 0 0 var(--accent);
+  animation: line-land 700ms var(--ease-out) backwards;
+}
+.context tr.is-current pre {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.context:has(tr.is-current) tr:not(.is-current) pre {
+  /* 0.74 keeps the dimmed lines at AA (≈4.7:1 on light, ≈6:1 on dark); 0.62 fell to 3.5:1 on light. */
+  opacity: 0.74;
+  transition: opacity var(--dur-comp);
+}
+.context:has(tr.is-current):hover tr:not(.is-current) pre,
+.context:has(tr.is-current):focus-within tr:not(.is-current) pre {
+  opacity: 1;
+}
+@keyframes line-land {
+  from {
+    background-size: 0% 100%;
+  }
+}
+/* --faint alone is 4.3:1 on the light code background; nudge it toward --text for AA. */
+.context-n {
+  color: color-mix(in srgb, var(--faint) 82%, var(--text));
+}
+
+/* ---------------------------------------------------------------- R4: 404 */
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------------- Reduced motion */
+
+/* index.css collapses every animation to ~0 ms; these keep a short cross-fade (or a static frame) instead. */
+@media (prefers-reduced-motion: reduce) {
+  .beam-search-cone {
+    animation: none !important;
+    transform: rotate(20deg);
+  }
+  .save-bar,
+  .save-bar.is-leaving,
+  .load-swap.is-revealed,
+  .reveal-in,
+  .cmdk-panel {
+    animation-name: fade-in !important;
+    animation-duration: 120ms !important;
+  }
+  .save-bar.is-leaving {
+    opacity: 0;
+  }
+  .anim-count-v.is-up,
+  .anim-count-v.is-down,
+  .stagger > *,
+  .stagger-item,
+  .issue-list > .issue-row,
+  .status-swap > [data-slot="button"],
+  .context tr.is-current {
+    animation: none !important;
+  }
+  .anchor-lamp,
+  .side-lamp {
+    transition: none !important;
+  }
+}
+
+/* ================================================================ Phase 2 pages: NewProject, ProjectSettings, SetupGuide */
+
+/* ---------------------------------------------------------------- A9: new project steps */
+
+.step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 2px;
+  border-radius: 50%;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 2px;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.step-reveal:disabled {
+  opacity: 0.75;
+}
+.step-wait {
+  clear: both;
+  padding-top: 2px;
+}
+.step-reveal.is-open .step-body {
+  clear: both;
+  display: grid;
+  gap: 16px;
+  animation: reveal-in 320ms var(--ease-out) backwards;
+}
+.step-reveal.is-open {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  transition: border-color var(--dur-page);
+}
+.step-body .form-actions {
+  margin-top: 0;
+}
+.text-warn {
+  color: var(--lv-warning);
+}
+
+/* ---------------------------------------------------------------- A9: first event */
+
+.first-event {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--r-l);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(90% 140% at 0% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
+    var(--surface);
+}
+.first-event h2 {
+  font-size: 17px;
+  margin-bottom: 2px;
+}
+.first-event-text {
+  flex: 1;
+  min-width: 0;
+}
+.first-event.is-arrived {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  animation: arrive-glow 1400ms var(--ease-out);
+}
+.first-event-burst {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  animation: pop-in 420ms var(--ease-spring) backwards;
+}
+.first-event-burst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  animation: ring-out 900ms var(--ease-out) 120ms;
+}
+@keyframes ring-out {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+@keyframes arrive-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+@media (max-width: 600px) {
+  .first-event {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------------------------------------------------------------- A10: DSN first, animated copy */
+
+.copy-btn {
+  position: relative;
+}
+.copy-btn-icon {
+  display: inline-grid;
+}
+.copy-btn.is-copied .copy-btn-icon {
+  animation: pop-in 300ms var(--ease-spring) backwards;
+}
+.copy-btn.is-copied .copy-btn-label {
+  animation: fade-in 180ms var(--ease-out) backwards;
+}
+.copy-btn-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: copy-ring 700ms var(--ease-out) forwards;
+}
+@keyframes copy-ring {
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+.header-dsn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--r);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.header-dsn-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+}
+.header-dsn-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none !important;
+  padding: 0 !important;
+  font-size: 13px;
+  color: var(--text);
+}
+.header-dsn.is-missing {
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--lv-warning) 30%, transparent);
+  font-size: 13.5px;
+  padding: 10px 14px;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .header-dsn:not(.is-missing) {
+    flex-wrap: wrap;
+  }
+  .header-dsn-value {
+    flex-basis: 100%;
+    order: 3;
+  }
+}
+.key-actions-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 8px;
+  background: var(--border-strong);
+}
+.general-form {
+  max-width: 600px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-reveal.is-open .step-body {
+    animation-name: fade-in !important;
+    animation-duration: 120ms !important;
+  }
+  .copy-btn-ring,
+  .first-event-burst::after,
+  .first-event.is-arrived {
+    animation: none !important;
+  }
+}
+}
