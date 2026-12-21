@@ -22,3 +22,8 @@ STORAGES = {
 LOGGING["loggers"]["warden"]["level"] = "WARNING"  # noqa: F405
 # Live-server request threads must not keep persistent connections around (test DB teardown).
 DATABASES["default"]["CONN_MAX_AGE"] = 0  # noqa: F405
+# An in-memory SQLite test database is shared by every live-server request thread through one connection, so
+# concurrent requests (e.g. the agent pushing logs and metrics at once) can interleave on it. A file gives each
+# thread its own connection, as in production.
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":  # noqa: F405
+    DATABASES["default"]["TEST"] = {"NAME": str(BASE_DIR / "test_db.sqlite3")}  # noqa: F405
