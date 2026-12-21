@@ -210,6 +210,9 @@ def test_models_are_registered_for_privacy_retention():
 def test_cleanup_deletes_old_replays_segments_and_stats(loaded, settings):
     settings.EVENT_RETENTION_DAYS = 30
     now = timezone.now()
+    # The fixtures are real SDK envelopes with fixed timestamps; reset them to "now" so only the rows aged below expire.
+    Replay.objects.update(started_at=now)
+    ReplaySegment.objects.update(timestamp=now)
     Replay.objects.filter(replay_id=PLAIN_ID).update(started_at=now - timedelta(days=31))
     ReplaySegment.objects.filter(replay__replay_id=BUFFER_ID, segment_id=2).update(timestamp=now - timedelta(days=40))
     ReplayDropStat.objects.create(project=loaded, date=(now - timedelta(days=100)).date(), reason="disabled", count=1)

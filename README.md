@@ -1,5 +1,7 @@
 # Warden · by Pattern
 
+[![tests](https://img.shields.io/github/actions/workflow/status/InvAM/warden/ci.yml?branch=main&label=tests&logo=githubactions&logoColor=white)](https://github.com/InvAM/warden/actions/workflows/ci.yml)
+
 Monitoreo de errores propio de Pattern, compatible con los **SDK oficiales de Sentry**: cada aplicación solo cambia su DSN.
 Warden recibe los eventos, los agrupa en incidencias, muestra stack traces, breadcrumbs, usuario y contexto, y avisa por correo,
 Slack o webhook.
@@ -254,6 +256,3 @@ sentry-cli sourcemaps inject ./dist && sentry-cli sourcemaps upload --release "$
   Teams, Discord o webhook.
 - Retención: datos por minuto 7 días, resúmenes por hora 90 días (configurable por organización). Detalles en
   `docs/features/servers.md`; instalación en `agent/README.md`.
-#   w a r d e n  
- #   w a r d e n  
- 
