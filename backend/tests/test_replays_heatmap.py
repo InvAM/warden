@@ -1,11 +1,14 @@
 """Heatmaps: points extracted from rrweb segments and the page / heatmap API."""
 
+import time
+
 from django.utils import timezone
 
 from replays import heatmap
 from replays.models import Replay, ReplayInteraction
 
-T0 = 1_794_000_000_000
+# Anchor rrweb timestamps to "now": the heatmap API only reads the last N days, so a fixed epoch would age out.
+T0 = int(time.time() * 1000)
 
 
 def meta(href, w=1280, h=800, at=0):

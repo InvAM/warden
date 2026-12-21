@@ -251,7 +251,9 @@ systemctl = [{systemctl_toml}]
     assert [u["name"] for u in link.current["units"]] == ["tienda-web.service", "tienda-worker.service"]
     points = MinutePoint.objects.filter(series__host=host)
     assert points.filter(series__metric="mem.used_percent").exists()
-    assert points.get(series__metric="http.requests", series__target="tienda.example.com").sum == 2
+    requests = points.filter(series__metric="http.requests", series__target="tienda.example.com")
+    series = sorted(set(points.values_list("series__metric", "series__target")))
+    assert [p.sum for p in requests] == [2], (series, result.stderr)
     assert points.get(series__metric="http.5xx").sum == 1
     assert points.get(series__metric="http.max").last == 2000.0
 
